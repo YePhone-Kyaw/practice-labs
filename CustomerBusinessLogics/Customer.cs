@@ -2,7 +2,7 @@
 {
     public class Customer
     {
-        public int CustonerId { get; }
+        public int CustomerId { get; set; }
         public string CustomerName { get; set; } 
         public string PhoneNumber { get; set; }
         public string ProductName { get; set; }

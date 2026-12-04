@@ -38,12 +38,16 @@
             txtBillAmount = new TextBox();
             btnSave = new Button();
             customersDataGrid = new DataGridView();
+            lblCustomerId = new Label();
+            txtCustomerId = new TextBox();
+            btnUpdate = new Button();
+            btnDelete = new Button();
             ((System.ComponentModel.ISupportInitialize)customersDataGrid).BeginInit();
             SuspendLayout();
             // 
             // txtCustomerName
             // 
-            txtCustomerName.Location = new Point(272, 30);
+            txtCustomerName.Location = new Point(272, 86);
             txtCustomerName.Name = "txtCustomerName";
             txtCustomerName.Size = new Size(286, 31);
             txtCustomerName.TabIndex = 0;
@@ -52,7 +56,7 @@
             // lblCustomerName
             // 
             lblCustomerName.AutoSize = true;
-            lblCustomerName.Location = new Point(59, 30);
+            lblCustomerName.Location = new Point(59, 86);
             lblCustomerName.Name = "lblCustomerName";
             lblCustomerName.Size = new Size(141, 25);
             lblCustomerName.TabIndex = 1;
@@ -62,7 +66,7 @@
             // lblPhoneNumber
             // 
             lblPhoneNumber.AutoSize = true;
-            lblPhoneNumber.Location = new Point(59, 89);
+            lblPhoneNumber.Location = new Point(59, 145);
             lblPhoneNumber.Name = "lblPhoneNumber";
             lblPhoneNumber.Size = new Size(132, 25);
             lblPhoneNumber.TabIndex = 3;
@@ -71,7 +75,7 @@
             // 
             // txtPhoneNumber
             // 
-            txtPhoneNumber.Location = new Point(272, 89);
+            txtPhoneNumber.Location = new Point(272, 145);
             txtPhoneNumber.Name = "txtPhoneNumber";
             txtPhoneNumber.Size = new Size(286, 31);
             txtPhoneNumber.TabIndex = 2;
@@ -110,7 +114,7 @@
             // 
             // btnSave
             // 
-            btnSave.Location = new Point(519, 188);
+            btnSave.Location = new Point(272, 198);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(178, 41);
             btnSave.TabIndex = 8;
@@ -126,12 +130,54 @@
             customersDataGrid.RowHeadersWidth = 62;
             customersDataGrid.Size = new Size(1088, 453);
             customersDataGrid.TabIndex = 9;
+            customersDataGrid.RowEnter += customersDataGrid_RowEnter;
+            // 
+            // lblCustomerId
+            // 
+            lblCustomerId.AutoSize = true;
+            lblCustomerId.Location = new Point(59, 30);
+            lblCustomerId.Name = "lblCustomerId";
+            lblCustomerId.Size = new Size(112, 25);
+            lblCustomerId.TabIndex = 11;
+            lblCustomerId.Text = "Customer ID";
+            // 
+            // txtCustomerId
+            // 
+            txtCustomerId.Enabled = false;
+            txtCustomerId.Location = new Point(272, 30);
+            txtCustomerId.Name = "txtCustomerId";
+            txtCustomerId.Size = new Size(286, 31);
+            txtCustomerId.TabIndex = 10;
+            // 
+            // btnUpdate
+            // 
+            btnUpdate.Location = new Point(518, 198);
+            btnUpdate.Name = "btnUpdate";
+            btnUpdate.Size = new Size(178, 41);
+            btnUpdate.TabIndex = 12;
+            btnUpdate.Text = "Update";
+            btnUpdate.UseVisualStyleBackColor = true;
+            btnUpdate.Click += btnUpdate_Click;
+            // 
+            // btnDelete
+            // 
+            btnDelete.Location = new Point(785, 198);
+            btnDelete.Name = "btnDelete";
+            btnDelete.Size = new Size(178, 41);
+            btnDelete.TabIndex = 13;
+            btnDelete.Text = "Delete";
+            btnDelete.UseVisualStyleBackColor = true;
+            btnDelete.Click += btnDelete_Click;
             // 
             // CustomerUI
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1227, 816);
+            Controls.Add(btnDelete);
+            Controls.Add(btnUpdate);
+            Controls.Add(lblCustomerId);
+            Controls.Add(txtCustomerId);
             Controls.Add(customersDataGrid);
             Controls.Add(btnSave);
             Controls.Add(lblBillAmount);
@@ -162,5 +208,9 @@
         private TextBox txtBillAmount;
         private Button btnSave;
         private DataGridView customersDataGrid;
+        private Label lblCustomerId;
+        private TextBox txtCustomerId;
+        private Button btnUpdate;
+        private Button btnDelete;
     }
 }

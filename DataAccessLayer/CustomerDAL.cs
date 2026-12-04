@@ -37,6 +37,57 @@ namespace DataAccessLayer
                 return false;
             }
         }
+        public bool Update(Customer obj, int customerId)
+        {
+            string connectionStr = @"Data Source=localhost;Initial Catalog=CustomerDb;Integrated Security=True;Trust Server Certificate=True";
+            
+            try
+            {
+                SqlConnection connection = new SqlConnection(connectionStr);
+                connection.Open();
+
+                SqlCommand command = new SqlCommand(
+                    "UPDATE Customer " +
+                    "SET CustomerName = @name, PhoneNumber = @phone, ProductName = @product, BillAmount = @amount " + 
+                    "WHERE customerId = @id", connection);
+
+                command.Parameters.AddWithValue("@name", obj.CustomerName);
+                command.Parameters.AddWithValue("@phone", obj.PhoneNumber);
+                command.Parameters.AddWithValue("@product", obj.ProductName);
+                command.Parameters.AddWithValue("@amount", obj.BillAmount);
+                command.Parameters.AddWithValue("@id", customerId);
+
+                command.ExecuteNonQuery();
+                connection.Close();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                return false;
+            }
+        }
+
+        public bool Delete(int customerId)
+        {
+            string connectionStr = @"Data Source=localhost;Initial Catalog=CustomerDb;Integrated Security=True;Trust Server Certificate=True";
+
+            try
+            {
+                SqlConnection connection = new SqlConnection(connectionStr);
+                connection.Open();
+
+                SqlCommand command = new SqlCommand(
+                    "DELETE FROM Customer WHERE CustomerId = @id", connection);
+
+                command.Parameters.AddWithValue("@id", customerId);
+                command.ExecuteNonQuery();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                return false;
+            }
+        }
 
         public DataSet Read()
         {
