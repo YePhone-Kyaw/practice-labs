@@ -6,15 +6,25 @@ namespace DataAccessLayer
 {
     public class CustomerDAL
     {
+        private readonly string _connectionStr;
+        public CustomerDAL(string connectionStr)
+        {
+            _connectionStr = connectionStr;
+        }
+
+        private SqlConnection CreateConnection()
+        {
+            SqlConnection connection = new SqlConnection(_connectionStr);
+            connection.Open();
+            return connection;
+        }
         public bool Add(Customer obj)
         {
             // ADO.NET
-            string connectionStr = @"Data Source=localhost;Initial Catalog=CustomerDb;Integrated Security=True;Trust Server Certificate=True";
             try
             {
                 // Step 1: Open the connection
-                SqlConnection connection = new SqlConnection(connectionStr);
-                connection.Open();
+                SqlConnection connection = CreateConnection();
 
                 // Step 2: Execute SQL command
                 SqlCommand command = new SqlCommand(
@@ -39,12 +49,9 @@ namespace DataAccessLayer
         }
         public bool Update(Customer obj, int customerId)
         {
-            string connectionStr = @"Data Source=localhost;Initial Catalog=CustomerDb;Integrated Security=True;Trust Server Certificate=True";
-            
             try
             {
-                SqlConnection connection = new SqlConnection(connectionStr);
-                connection.Open();
+                SqlConnection connection = CreateConnection();
 
                 SqlCommand command = new SqlCommand(
                     "UPDATE Customer " +
@@ -69,12 +76,9 @@ namespace DataAccessLayer
 
         public bool Delete(int customerId)
         {
-            string connectionStr = @"Data Source=localhost;Initial Catalog=CustomerDb;Integrated Security=True;Trust Server Certificate=True";
-
             try
             {
-                SqlConnection connection = new SqlConnection(connectionStr);
-                connection.Open();
+                SqlConnection connection = CreateConnection();
 
                 SqlCommand command = new SqlCommand(
                     "DELETE FROM Customer WHERE CustomerId = @id", connection);
@@ -91,11 +95,8 @@ namespace DataAccessLayer
 
         public DataSet Read()
         {
-            string connectionStr = @"Data Source=localhost;Initial Catalog=CustomerDb;Integrated Security=True;Encrypt=True;TrustServerCertificate=True";
-
             {
-                SqlConnection connection = new SqlConnection(connectionStr);
-                connection.Open();
+                SqlConnection connection = CreateConnection();
 
                 SqlCommand command = new SqlCommand(
                     "SELECT * FROM Customer", connection);
