@@ -1,21 +1,31 @@
 using CustomerBusinessLogics;
 using DataAccessLayer;
 using System.Data;
+using Microsoft.Extensions.Configuration;
 
 namespace Lab3
 {
     public partial class CustomerUI : Form
     {
+        private readonly CustomerDAL _dal;
+        private readonly IConfiguration _config;
         public CustomerUI()
         {
             InitializeComponent();
             customersDataGrid.AllowUserToAddRows = false;
+
+            _config = new ConfigurationBuilder()
+                .SetBasePath(AppContext.BaseDirectory)
+                .AddJsonFile("appsettings.json")
+                .Build();
+
+            string connectionStr = _config.GetConnectionString("CustomerDb")!;
+            _dal = new CustomerDAL(connectionStr);
         }
 
         private void LoadGrid()
         {
-            CustomerDAL dal = new CustomerDAL();
-            DataSet customers = dal.Read();
+            DataSet customers = _dal.Read();
             customersDataGrid.DataSource = customers.Tables[0];
         }
 
@@ -50,8 +60,7 @@ namespace Lab3
                 customer.BillAmount = billAmount;
                 if (customer.Validate())
                 {
-                    CustomerDAL dal = new CustomerDAL();
-                    dal.Add(customer);
+                    _dal.Add(customer);
                 }
 
                 LoadGrid();
@@ -64,6 +73,12 @@ namespace Lab3
         }
         private void CustomerUI_Load(object sender, EventArgs e)
         {
+            // Read the configuration apply it to the screen
+            this.Text = _config["AppSettings:NameOfTheApplication"];
+            btnSave.Text = _config["AppSettings:AddButton"];
+            btnUpdate.Text = _config["AppSettings:UpdateButton"];
+            btnDelete.Text = _config["AppSettings:DeleteButton"];
+
             LoadGrid();
         }
 
@@ -87,8 +102,7 @@ namespace Lab3
             updatedCustomer.BillAmount = Convert.ToDecimal(txtBillAmount.Text);
 
             // Updating on the server
-            CustomerDAL dal = new CustomerDAL();
-            dal.Update(updatedCustomer, Convert.ToInt16(txtCustomerId.Text));
+            _dal.Update(updatedCustomer, Convert.ToInt16(txtCustomerId.Text));
 
             // Refreshing the grid
             LoadGrid();
@@ -111,8 +125,7 @@ namespace Lab3
             deletedUser.CustomerId = Convert.ToInt16(
                 customersDataGrid.CurrentRow?.Cells["CustomerId"].Value);
 
-            CustomerDAL dal = new CustomerDAL();
-            dal.Delete(deletedUser.CustomerId);
+            _dal.Delete(deletedUser.CustomerId);
 
             LoadGrid();
             ClearUI();
