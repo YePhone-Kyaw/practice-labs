@@ -33,7 +33,6 @@
             lblPhoneNumber = new Label();
             txtPhoneNumber = new TextBox();
             lblProductName = new Label();
-            txtProductName = new TextBox();
             lblBillAmount = new Label();
             txtBillAmount = new TextBox();
             btnSave = new Button();
@@ -42,6 +41,7 @@
             txtCustomerId = new TextBox();
             btnUpdate = new Button();
             btnDelete = new Button();
+            productDropdown = new ComboBox();
             ((System.ComponentModel.ISupportInitialize)customersDataGrid).BeginInit();
             SuspendLayout();
             // 
@@ -88,13 +88,6 @@
             lblProductName.Size = new Size(126, 25);
             lblProductName.TabIndex = 5;
             lblProductName.Text = "Product Name";
-            // 
-            // txtProductName
-            // 
-            txtProductName.Location = new Point(861, 30);
-            txtProductName.Name = "txtProductName";
-            txtProductName.Size = new Size(286, 31);
-            txtProductName.TabIndex = 4;
             // 
             // lblBillAmount
             // 
@@ -169,11 +162,21 @@
             btnDelete.UseVisualStyleBackColor = true;
             btnDelete.Click += btnDelete_Click;
             // 
+            // productDropdown
+            // 
+            productDropdown.FormattingEnabled = true;
+            productDropdown.Location = new Point(861, 30);
+            productDropdown.Name = "productDropdown";
+            productDropdown.Size = new Size(286, 33);
+            productDropdown.TabIndex = 14;
+            productDropdown.SelectedIndexChanged += productDropdown_SelectedIndexChanged;
+            // 
             // CustomerUI
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1227, 816);
+            Controls.Add(productDropdown);
             Controls.Add(btnDelete);
             Controls.Add(btnUpdate);
             Controls.Add(lblCustomerId);
@@ -183,7 +186,6 @@
             Controls.Add(lblBillAmount);
             Controls.Add(txtBillAmount);
             Controls.Add(lblProductName);
-            Controls.Add(txtProductName);
             Controls.Add(lblPhoneNumber);
             Controls.Add(txtPhoneNumber);
             Controls.Add(lblCustomerName);
@@ -203,7 +205,6 @@
         private Label lblPhoneNumber;
         private TextBox txtPhoneNumber;
         private Label lblProductName;
-        private TextBox txtProductName;
         private Label lblBillAmount;
         private TextBox txtBillAmount;
         private Button btnSave;
@@ -212,5 +213,6 @@
         private TextBox txtCustomerId;
         private Button btnUpdate;
         private Button btnDelete;
+        private ComboBox productDropdown;
     }
 }

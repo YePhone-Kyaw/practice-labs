@@ -27,6 +27,16 @@ namespace Lab3
         {
             DataSet customers = _dal.Read();
             customersDataGrid.DataSource = customers.Tables[0];
+            //customersDataGrid.Columns["ProductId_fk"]?.Visible = false;
+        }
+
+        private void FillProducts()
+        {
+            DataSet products = _dal.ReadProduct();
+            productDropdown.DisplayMember = "ProductName";
+            productDropdown.ValueMember = "ProductId";
+            productDropdown.DataSource = products.Tables[0];
+
         }
 
         private void textBox1_TextChanged(object sender, EventArgs e)
@@ -56,7 +66,7 @@ namespace Lab3
                 Customer customer = new Customer();
                 customer.CustomerName = txtCustomerName.Text;
                 customer.PhoneNumber = txtPhoneNumber.Text;
-                customer.ProductName = txtProductName.Text;
+                customer.ProductId = Convert.ToInt16(productDropdown.SelectedValue);
                 customer.BillAmount = billAmount;
                 if (customer.Validate())
                 {
@@ -79,17 +89,21 @@ namespace Lab3
             btnUpdate.Text = _config["AppSettings:UpdateButton"];
             btnDelete.Text = _config["AppSettings:DeleteButton"];
 
+            FillProducts();
             LoadGrid();
         }
 
         private void customersDataGrid_RowEnter(object sender, DataGridViewCellEventArgs e)
         {
-            int selectedRow = e.RowIndex;
-            txtCustomerId.Text = customersDataGrid.Rows[selectedRow].Cells["CustomerId"].Value?.ToString();
-            txtCustomerName.Text = customersDataGrid.Rows[selectedRow].Cells["CustomerName"].Value?.ToString();
-            txtPhoneNumber.Text = customersDataGrid.Rows[selectedRow].Cells["PhoneNumber"].Value?.ToString();
-            txtProductName.Text = customersDataGrid.Rows[selectedRow].Cells["ProductName"].Value?.ToString();
-            txtBillAmount.Text = customersDataGrid.Rows[selectedRow].Cells["BillAmount"].Value?.ToString();
+            if (e.RowIndex < 0) return;
+
+            DataGridViewRow row = customersDataGrid.Rows[e.RowIndex];
+
+            txtCustomerId.Text = row.Cells["CustomerId"].Value?.ToString();
+            txtCustomerName.Text = row.Cells["CustomerName"].Value?.ToString();
+            txtPhoneNumber.Text = row.Cells["PhoneNumber"].Value?.ToString();
+            productDropdown.Text = row.Cells["ProductName"].Value?.ToString();
+            txtBillAmount.Text = row.Cells["BillAmount"].Value?.ToString();
         }
 
         private void btnUpdate_Click(object sender, EventArgs e)
@@ -98,7 +112,7 @@ namespace Lab3
             Customer updatedCustomer = new Customer();
             updatedCustomer.CustomerName = txtCustomerName.Text;
             updatedCustomer.PhoneNumber = txtPhoneNumber.Text;
-            updatedCustomer.ProductName = txtProductName.Text;
+            updatedCustomer.ProductId = Convert.ToInt16(productDropdown.SelectedValue);
             updatedCustomer.BillAmount = Convert.ToDecimal(txtBillAmount.Text);
 
             // Updating on the server
@@ -115,7 +129,7 @@ namespace Lab3
         {
             txtCustomerName.Text = "";
             txtPhoneNumber.Text = "";
-            txtProductName.Text = "";
+            productDropdown.SelectedIndex = -1;
             txtBillAmount.Text = "";
         }
 
@@ -129,6 +143,11 @@ namespace Lab3
 
             LoadGrid();
             ClearUI();
+        }
+
+        private void productDropdown_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
