@@ -28,12 +28,12 @@ namespace DataAccessLayer
 
                 // Step 2: Execute SQL command
                 SqlCommand command = new SqlCommand(
-                    "INSERT INTO Customer (CustomerName, PhoneNumber, ProductName, BillAmount) " +
+                    "INSERT INTO Customer (CustomerName, PhoneNumber, ProductId_fk, BillAmount) " +
                     "VALUES (@name, @phone, @product, @amount)", connection);
 
                 command.Parameters.AddWithValue("@name", obj.CustomerName);
                 command.Parameters.AddWithValue("@phone", obj.PhoneNumber);
-                command.Parameters.AddWithValue("@product", obj.ProductName);
+                command.Parameters.AddWithValue("@product", obj.ProductId);
                 command.Parameters.AddWithValue("@amount", obj.BillAmount);
 
                 command.ExecuteNonQuery();
@@ -55,12 +55,12 @@ namespace DataAccessLayer
 
                 SqlCommand command = new SqlCommand(
                     "UPDATE Customer " +
-                    "SET CustomerName = @name, PhoneNumber = @phone, ProductName = @product, BillAmount = @amount " + 
+                    "SET CustomerName = @name, PhoneNumber = @phone, ProductId_fk = @product, BillAmount = @amount " + 
                     "WHERE customerId = @id", connection);
 
                 command.Parameters.AddWithValue("@name", obj.CustomerName);
                 command.Parameters.AddWithValue("@phone", obj.PhoneNumber);
-                command.Parameters.AddWithValue("@product", obj.ProductName);
+                command.Parameters.AddWithValue("@product", obj.ProductId);
                 command.Parameters.AddWithValue("@amount", obj.BillAmount);
                 command.Parameters.AddWithValue("@id", customerId);
 
@@ -99,7 +99,10 @@ namespace DataAccessLayer
                 SqlConnection connection = CreateConnection();
 
                 SqlCommand command = new SqlCommand(
-                    "SELECT * FROM Customer", connection);
+                    "SELECT c.CustomerId, c.CustomerName, c.PhoneNumber, " +
+                    "p.ProductName, c.BillAmount " +
+                    "FROM Customer c " +
+                    "INNER JOIN masterProduct p ON c.ProductId_fk = p.ProductId", connection);
 
                 // Dataset and Data Adapter
                 SqlDataAdapter adapter = new SqlDataAdapter(command);
@@ -108,6 +111,23 @@ namespace DataAccessLayer
 
                 connection.Close();
                 return customers;
+            }
+        }
+        
+        public DataSet ReadProduct()
+        {
+            {
+                SqlConnection connection = CreateConnection();
+
+                SqlCommand command = new SqlCommand(
+                    "SELECT * FROM masterProduct", connection);
+
+                SqlDataAdapter adapter = new SqlDataAdapter(command);
+                DataSet products = new DataSet();
+                adapter.Fill(products);
+
+                connection.Close();
+                return products;
             }
         }
     }

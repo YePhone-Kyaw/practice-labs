@@ -5,13 +5,13 @@
         public int CustomerId { get; set; }
         public string CustomerName { get; set; } 
         public string PhoneNumber { get; set; }
-        public string ProductName { get; set; }
+        public int ProductId { get; set; }
         public decimal BillAmount { get; set; }
         public Customer()
         {
             CustomerName = "";
             PhoneNumber = "";
-            ProductName = "";
+            ProductId = 0;
             BillAmount = 0;
         }
         public bool Validate()
@@ -24,7 +24,7 @@
             {
                 throw new Exception("Phone Number is required!");
             }
-            if (ProductName.Length == 0)
+            if (ProductId == 0)
             {
                 throw new Exception("Product Name is required!");
             }
