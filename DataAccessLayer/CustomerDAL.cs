@@ -27,14 +27,13 @@ namespace DataAccessLayer
                 SqlConnection connection = CreateConnection();
 
                 // Step 2: Execute SQL command
-                SqlCommand command = new SqlCommand(
-                    "INSERT INTO Customer (CustomerName, PhoneNumber, ProductId_fk, BillAmount) " +
-                    "VALUES (@name, @phone, @product, @amount)", connection);
+                SqlCommand command = new SqlCommand("InsertCustomer", connection);
+                command.CommandType = CommandType.StoredProcedure;
 
-                command.Parameters.AddWithValue("@name", obj.CustomerName);
-                command.Parameters.AddWithValue("@phone", obj.PhoneNumber);
-                command.Parameters.AddWithValue("@product", obj.ProductId);
-                command.Parameters.AddWithValue("@amount", obj.BillAmount);
+                command.Parameters.AddWithValue("@CustomerName", obj.CustomerName);
+                command.Parameters.AddWithValue("@PhoneNumber", obj.PhoneNumber);
+                command.Parameters.AddWithValue("@ProductId", obj.ProductId);
+                command.Parameters.AddWithValue("@BillAmount", obj.BillAmount);
 
                 command.ExecuteNonQuery();
 
@@ -53,16 +52,14 @@ namespace DataAccessLayer
             {
                 SqlConnection connection = CreateConnection();
 
-                SqlCommand command = new SqlCommand(
-                    "UPDATE Customer " +
-                    "SET CustomerName = @name, PhoneNumber = @phone, ProductId_fk = @product, BillAmount = @amount " + 
-                    "WHERE customerId = @id", connection);
+                SqlCommand command = new SqlCommand("UpdateCustomer", connection);
+                command.CommandType = CommandType.StoredProcedure;
 
-                command.Parameters.AddWithValue("@name", obj.CustomerName);
-                command.Parameters.AddWithValue("@phone", obj.PhoneNumber);
-                command.Parameters.AddWithValue("@product", obj.ProductId);
-                command.Parameters.AddWithValue("@amount", obj.BillAmount);
-                command.Parameters.AddWithValue("@id", customerId);
+                command.Parameters.AddWithValue("@CustomerName", obj.CustomerName);
+                command.Parameters.AddWithValue("@PhoneNumber", obj.PhoneNumber);
+                command.Parameters.AddWithValue("@ProductId", obj.ProductId);
+                command.Parameters.AddWithValue("@BillAmount", obj.BillAmount);
+                command.Parameters.AddWithValue("@CustomerId", customerId);
 
                 command.ExecuteNonQuery();
                 connection.Close();
@@ -98,11 +95,8 @@ namespace DataAccessLayer
             {
                 SqlConnection connection = CreateConnection();
 
-                SqlCommand command = new SqlCommand(
-                    "SELECT c.CustomerId, c.CustomerName, c.PhoneNumber, " +
-                    "p.ProductName, c.BillAmount " +
-                    "FROM Customer c " +
-                    "INNER JOIN masterProduct p ON c.ProductId_fk = p.ProductId", connection);
+                SqlCommand command = new SqlCommand("SelectCustomer", connection);
+                command.CommandType = CommandType.StoredProcedure;
 
                 // Dataset and Data Adapter
                 SqlDataAdapter adapter = new SqlDataAdapter(command);
