@@ -3,6 +3,8 @@
 ##
 ## Get latest from `dotnet new gitignore`
 
+sql.txt
+
 # dotenv files
 .env
 
