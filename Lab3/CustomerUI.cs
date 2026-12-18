@@ -146,15 +146,19 @@ namespace Lab3
             txtBillAmount.Text = "";
             txtCustomerId.Text = "";
             selectedCustomer = new Customer();
+
+            txtCustomerName.Focus();
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
-            Customer deletedUser = new Customer();
-            deletedUser.CustomerId = Convert.ToInt16(
-                customersDataGrid.CurrentRow?.Cells["CustomerId"].Value);
-
-            _dal.Delete(deletedUser.CustomerId);
+            foreach(var temp in customers)
+            {
+                if (temp.CustomerId == selectedCustomer.CustomerId)
+                {
+                    temp.IsDeleted = true;
+                }
+            }
 
             LoadGridInMemory();
             ClearUI();

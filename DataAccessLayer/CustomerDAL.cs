@@ -100,7 +100,7 @@ namespace DataAccessLayer
                 command.CommandType = CommandType.StoredProcedure;
 
                 SqlDataReader dataReader = command.ExecuteReader();
-                while(dataReader.Read())
+                while (dataReader.Read())
                 {
                     Customer customer = new Customer();
                     customer.CustomerId = Convert.ToInt16(dataReader["CustomerId"]);
@@ -116,7 +116,7 @@ namespace DataAccessLayer
                 return customers;
             }
         }
-        
+
         public DataSet ReadProduct()
         {
             {
@@ -133,25 +133,32 @@ namespace DataAccessLayer
                 return products;
             }
         }
-        
+
         public bool Save(List<Customer> customers)
         {
             try
             {
-                foreach(Customer customer in customers)
+                foreach (Customer customer in customers)
                 {
-                    if (customer.CustomerId == 0)
+                    if (customer.IsDeleted)
                     {
-                        Add(customer);
+                        Delete(customer.CustomerId);
                     }
                     else
                     {
-                        Update(customer, customer.CustomerId);
+                        if (customer.CustomerId == 0)
+                        {
+                            Add(customer);
+                        }
+                        else
+                        {
+                            Update(customer, customer.CustomerId);
+                        }
                     }
                 }
                 return true;
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 throw new Exception("Cannot save the information. Try again!", ex);
             }

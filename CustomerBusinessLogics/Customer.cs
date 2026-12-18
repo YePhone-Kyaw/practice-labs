@@ -8,6 +8,7 @@
         public int ProductId { get; set; }
         public string ProductName { get; set; }
         public decimal BillAmount { get; set; }
+        public bool IsDeleted { get; set; }
         public Customer()
         {
             CustomerName = "";
