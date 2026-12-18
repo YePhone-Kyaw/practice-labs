@@ -9,6 +9,10 @@ namespace Lab3
     {
         private readonly CustomerDAL _dal;
         private readonly IConfiguration _config;
+
+        // Disconnected in-memory list
+        private List<Customer> customers = new List<Customer>();
+        private Customer selectedCustomer = new Customer();
         public CustomerUI()
         {
             InitializeComponent();
@@ -25,9 +29,25 @@ namespace Lab3
 
         private void LoadGrid()
         {
-            DataSet customers = _dal.Read();
-            customersDataGrid.DataSource = customers.Tables[0];
+            customers = _dal.Read();
+            customersDataGrid.DataSource = customers;
             //customersDataGrid.Columns["ProductId_fk"]?.Visible = false;
+        }
+
+        private void LoadGridInMemory()
+        {
+            customersDataGrid.DataSource = null;
+            customersDataGrid.DataSource = customers;
+        }
+
+        private void LoadCustomer()
+        {
+            txtCustomerName.Text = selectedCustomer.CustomerName;
+            txtPhoneNumber.Text = selectedCustomer.PhoneNumber;
+            productDropdown.SelectedValue = selectedCustomer.ProductId;
+            productDropdown.Text = selectedCustomer.ProductName;
+            txtBillAmount.Text = selectedCustomer.BillAmount.ToString();
+            txtCustomerId.Text = selectedCustomer.CustomerId.ToString();
         }
 
         private void FillProducts()
@@ -54,7 +74,7 @@ namespace Lab3
 
         }
 
-        private void btnSave_Click(object sender, EventArgs e)
+        private void btnAdd_Click(object sender, EventArgs e)
         {
             try
             {
@@ -66,14 +86,15 @@ namespace Lab3
                 Customer customer = new Customer();
                 customer.CustomerName = txtCustomerName.Text;
                 customer.PhoneNumber = txtPhoneNumber.Text;
+                customer.ProductName = productDropdown.Text;
                 customer.ProductId = Convert.ToInt16(productDropdown.SelectedValue);
                 customer.BillAmount = billAmount;
                 if (customer.Validate())
                 {
-                    _dal.Add(customer);
+                    customers.Add(customer); // Adding customer in memory
                 }
 
-                LoadGrid();
+                LoadGridInMemory();
                 ClearUI();
             }
             catch (Exception ex)
@@ -85,9 +106,10 @@ namespace Lab3
         {
             // Read the configuration apply it to the screen
             this.Text = _config["AppSettings:NameOfTheApplication"];
-            btnSave.Text = _config["AppSettings:AddButton"];
+            btnAdd.Text = _config["AppSettings:AddButton"];
             btnUpdate.Text = _config["AppSettings:UpdateButton"];
             btnDelete.Text = _config["AppSettings:DeleteButton"];
+            btnSave.Text = _config["AppSettings:SaveButton"];
 
             FillProducts();
             LoadGrid();
@@ -95,31 +117,22 @@ namespace Lab3
 
         private void customersDataGrid_RowEnter(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0) return;
-
-            DataGridViewRow row = customersDataGrid.Rows[e.RowIndex];
-
-            txtCustomerId.Text = row.Cells["CustomerId"].Value?.ToString();
-            txtCustomerName.Text = row.Cells["CustomerName"].Value?.ToString();
-            txtPhoneNumber.Text = row.Cells["PhoneNumber"].Value?.ToString();
-            productDropdown.Text = row.Cells["ProductName"].Value?.ToString();
-            txtBillAmount.Text = row.Cells["BillAmount"].Value?.ToString();
+            int row = e.RowIndex; // Current row
+            selectedCustomer = customers[row];
+            LoadCustomer();
         }
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
             // Loading the values from the UI
-            Customer updatedCustomer = new Customer();
-            updatedCustomer.CustomerName = txtCustomerName.Text;
-            updatedCustomer.PhoneNumber = txtPhoneNumber.Text;
-            updatedCustomer.ProductId = Convert.ToInt16(productDropdown.SelectedValue);
-            updatedCustomer.BillAmount = Convert.ToDecimal(txtBillAmount.Text);
-
-            // Updating on the server
-            _dal.Update(updatedCustomer, Convert.ToInt16(txtCustomerId.Text));
+            selectedCustomer.CustomerName = txtCustomerName.Text;
+            selectedCustomer.PhoneNumber = txtPhoneNumber.Text;
+            selectedCustomer.ProductName = productDropdown.Text;
+            selectedCustomer.ProductId = Convert.ToInt16(productDropdown.SelectedValue);
+            selectedCustomer.BillAmount = Convert.ToDecimal(txtBillAmount.Text);
 
             // Refreshing the grid
-            LoadGrid();
+            LoadGridInMemory();
 
             // Clear UI
             ClearUI();
@@ -131,6 +144,8 @@ namespace Lab3
             txtPhoneNumber.Text = "";
             productDropdown.SelectedIndex = -1;
             txtBillAmount.Text = "";
+            txtCustomerId.Text = "";
+            selectedCustomer = new Customer();
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
@@ -141,13 +156,21 @@ namespace Lab3
 
             _dal.Delete(deletedUser.CustomerId);
 
-            LoadGrid();
+            LoadGridInMemory();
             ClearUI();
         }
 
         private void productDropdown_SelectedIndexChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            _dal.Save(customers);
+
+            LoadGrid();
+            ClearUI();
         }
     }
 }
