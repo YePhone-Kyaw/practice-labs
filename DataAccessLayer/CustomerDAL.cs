@@ -90,18 +90,27 @@ namespace DataAccessLayer
             }
         }
 
-        public DataSet Read()
+        public List<Customer> Read()
         {
             {
+                List<Customer> customers = new List<Customer>();
                 SqlConnection connection = CreateConnection();
 
                 SqlCommand command = new SqlCommand("SelectCustomer", connection);
                 command.CommandType = CommandType.StoredProcedure;
 
-                // Dataset and Data Adapter
-                SqlDataAdapter adapter = new SqlDataAdapter(command);
-                DataSet customers = new DataSet();
-                adapter.Fill(customers);
+                SqlDataReader dataReader = command.ExecuteReader();
+                while(dataReader.Read())
+                {
+                    Customer customer = new Customer();
+                    customer.CustomerId = Convert.ToInt16(dataReader["CustomerId"]);
+                    customer.CustomerName = dataReader["CustomerName"].ToString()!;
+                    customer.PhoneNumber = dataReader["PhoneNumber"].ToString()!;
+                    customer.ProductName = dataReader["ProductName"].ToString()!;
+                    customer.ProductId = Convert.ToInt16(dataReader["ProductId"]);
+                    customer.BillAmount = Convert.ToDecimal(dataReader["BillAmount"]);
+                    customers.Add(customer);
+                }
 
                 connection.Close();
                 return customers;
@@ -122,6 +131,29 @@ namespace DataAccessLayer
 
                 connection.Close();
                 return products;
+            }
+        }
+        
+        public bool Save(List<Customer> customers)
+        {
+            try
+            {
+                foreach(Customer customer in customers)
+                {
+                    if (customer.CustomerId == 0)
+                    {
+                        Add(customer);
+                    }
+                    else
+                    {
+                        Update(customer, customer.CustomerId);
+                    }
+                }
+                return true;
+            }
+            catch(Exception ex)
+            {
+                throw new Exception("Cannot save the information. Try again!", ex);
             }
         }
     }

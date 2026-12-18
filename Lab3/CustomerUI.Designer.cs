@@ -35,13 +35,14 @@
             lblProductName = new Label();
             lblBillAmount = new Label();
             txtBillAmount = new TextBox();
-            btnSave = new Button();
+            btnAdd = new Button();
             customersDataGrid = new DataGridView();
             lblCustomerId = new Label();
             txtCustomerId = new TextBox();
             btnUpdate = new Button();
             btnDelete = new Button();
             productDropdown = new ComboBox();
+            btnSave = new Button();
             ((System.ComponentModel.ISupportInitialize)customersDataGrid).BeginInit();
             SuspendLayout();
             // 
@@ -105,15 +106,15 @@
             txtBillAmount.Size = new Size(286, 31);
             txtBillAmount.TabIndex = 6;
             // 
-            // btnSave
+            // btnAdd
             // 
-            btnSave.Location = new Point(272, 198);
-            btnSave.Name = "btnSave";
-            btnSave.Size = new Size(178, 41);
-            btnSave.TabIndex = 8;
-            btnSave.Text = "Save";
-            btnSave.UseVisualStyleBackColor = true;
-            btnSave.Click += btnSave_Click;
+            btnAdd.Location = new Point(151, 209);
+            btnAdd.Name = "btnAdd";
+            btnAdd.Size = new Size(178, 41);
+            btnAdd.TabIndex = 8;
+            btnAdd.Text = "Add";
+            btnAdd.UseVisualStyleBackColor = true;
+            btnAdd.Click += btnAdd_Click;
             // 
             // customersDataGrid
             // 
@@ -144,7 +145,7 @@
             // 
             // btnUpdate
             // 
-            btnUpdate.Location = new Point(518, 198);
+            btnUpdate.Location = new Point(397, 209);
             btnUpdate.Name = "btnUpdate";
             btnUpdate.Size = new Size(178, 41);
             btnUpdate.TabIndex = 12;
@@ -154,7 +155,7 @@
             // 
             // btnDelete
             // 
-            btnDelete.Location = new Point(785, 198);
+            btnDelete.Location = new Point(651, 209);
             btnDelete.Name = "btnDelete";
             btnDelete.Size = new Size(178, 41);
             btnDelete.TabIndex = 13;
@@ -171,18 +172,29 @@
             productDropdown.TabIndex = 14;
             productDropdown.SelectedIndexChanged += productDropdown_SelectedIndexChanged;
             // 
+            // btnSave
+            // 
+            btnSave.Location = new Point(898, 209);
+            btnSave.Name = "btnSave";
+            btnSave.Size = new Size(178, 41);
+            btnSave.TabIndex = 15;
+            btnSave.Text = "Save";
+            btnSave.UseVisualStyleBackColor = true;
+            btnSave.Click += btnSave_Click;
+            // 
             // CustomerUI
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1227, 816);
+            Controls.Add(btnSave);
             Controls.Add(productDropdown);
             Controls.Add(btnDelete);
             Controls.Add(btnUpdate);
             Controls.Add(lblCustomerId);
             Controls.Add(txtCustomerId);
             Controls.Add(customersDataGrid);
-            Controls.Add(btnSave);
+            Controls.Add(btnAdd);
             Controls.Add(lblBillAmount);
             Controls.Add(txtBillAmount);
             Controls.Add(lblProductName);
@@ -207,12 +219,13 @@
         private Label lblProductName;
         private Label lblBillAmount;
         private TextBox txtBillAmount;
-        private Button btnSave;
+        private Button btnAdd;
         private DataGridView customersDataGrid;
         private Label lblCustomerId;
         private TextBox txtCustomerId;
         private Button btnUpdate;
         private Button btnDelete;
         private ComboBox productDropdown;
+        private Button btnSave;
     }
 }
