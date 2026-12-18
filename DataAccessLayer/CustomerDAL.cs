@@ -77,10 +77,10 @@ namespace DataAccessLayer
             {
                 SqlConnection connection = CreateConnection();
 
-                SqlCommand command = new SqlCommand(
-                    "DELETE FROM Customer WHERE CustomerId = @id", connection);
+                SqlCommand command = new SqlCommand("DeleteCustomer", connection);
+                command.CommandType = CommandType.StoredProcedure;
 
-                command.Parameters.AddWithValue("@id", customerId);
+                command.Parameters.AddWithValue("@CustomerId", customerId);
                 command.ExecuteNonQuery();
                 return true;
             }
@@ -113,8 +113,8 @@ namespace DataAccessLayer
             {
                 SqlConnection connection = CreateConnection();
 
-                SqlCommand command = new SqlCommand(
-                    "SELECT * FROM masterProduct", connection);
+                SqlCommand command = new SqlCommand("ReadProduct", connection);
+                command.CommandType = CommandType.StoredProcedure;
 
                 SqlDataAdapter adapter = new SqlDataAdapter(command);
                 DataSet products = new DataSet();
