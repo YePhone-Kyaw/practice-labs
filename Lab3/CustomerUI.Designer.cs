@@ -79,7 +79,7 @@
             txtPhoneNumber.Location = new Point(272, 145);
             txtPhoneNumber.Name = "txtPhoneNumber";
             txtPhoneNumber.Size = new Size(286, 31);
-            txtPhoneNumber.TabIndex = 2;
+            txtPhoneNumber.TabIndex = 1;
             // 
             // lblProductName
             // 
@@ -104,14 +104,14 @@
             txtBillAmount.Location = new Point(861, 98);
             txtBillAmount.Name = "txtBillAmount";
             txtBillAmount.Size = new Size(286, 31);
-            txtBillAmount.TabIndex = 6;
+            txtBillAmount.TabIndex = 2;
             // 
             // btnAdd
             // 
             btnAdd.Location = new Point(151, 209);
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(178, 41);
-            btnAdd.TabIndex = 8;
+            btnAdd.TabIndex = 4;
             btnAdd.Text = "Add";
             btnAdd.UseVisualStyleBackColor = true;
             btnAdd.Click += btnAdd_Click;
@@ -148,7 +148,7 @@
             btnUpdate.Location = new Point(397, 209);
             btnUpdate.Name = "btnUpdate";
             btnUpdate.Size = new Size(178, 41);
-            btnUpdate.TabIndex = 12;
+            btnUpdate.TabIndex = 5;
             btnUpdate.Text = "Update";
             btnUpdate.UseVisualStyleBackColor = true;
             btnUpdate.Click += btnUpdate_Click;
@@ -158,7 +158,7 @@
             btnDelete.Location = new Point(651, 209);
             btnDelete.Name = "btnDelete";
             btnDelete.Size = new Size(178, 41);
-            btnDelete.TabIndex = 13;
+            btnDelete.TabIndex = 6;
             btnDelete.Text = "Delete";
             btnDelete.UseVisualStyleBackColor = true;
             btnDelete.Click += btnDelete_Click;
@@ -169,7 +169,7 @@
             productDropdown.Location = new Point(861, 30);
             productDropdown.Name = "productDropdown";
             productDropdown.Size = new Size(286, 33);
-            productDropdown.TabIndex = 14;
+            productDropdown.TabIndex = 3;
             productDropdown.SelectedIndexChanged += productDropdown_SelectedIndexChanged;
             // 
             // btnSave
@@ -177,7 +177,7 @@
             btnSave.Location = new Point(898, 209);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(178, 41);
-            btnSave.TabIndex = 15;
+            btnSave.TabIndex = 7;
             btnSave.Text = "Save";
             btnSave.UseVisualStyleBackColor = true;
             btnSave.Click += btnSave_Click;
